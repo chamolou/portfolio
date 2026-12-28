@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MarketScope</title>
+<meta name="claude:search" content="Simulateur de scalping en français pour le S&P 500, le Nasdaq 100 et l’or. On rejoue de vraies séances de 2018 à 2026 minute par minute, avec de l’argent fictif, une checklist qui se coche seule, un calculateur de risque et un journal. Écran bleu nuit et blanc avec graphiques en bougies. Aussi appelé : replay trading, paper trading, backtest manuel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>MarketScope</strong>
+  <nav aria-label="Pages">
+    <a href="#trader">Trader</a><a href="#journal">Journal</a><a href="#signal">Signal lent</a><a href="#aide">Aide</a>
+  </nav>
+</header>
+
+<main id="trader">
+  <div class="bar" id="top">
+    <div class="seg" role="group" aria-label="Marché" id="mk"></div>
+    <div class="clock"><b id="clock">--:--</b><span id="day">Chargement</span></div>
+    <div class="play">
+      <button id="play" class="main">Lecture</button>
+      <button id="s1">+1 min</button><button id="s5">+5 min</button>
+      <label class="in">Vitesse <select id="speed"><option value="60000">Réelle</option><option value="4000">×15</option><option value="1000" selected>×60</option><option value="250">×240</option></select></label>
+      <button id="next">Autre séance</button>
+    </div>
+  </div>
+  <p id="load" class="load" role="status">Chargement des cotations…</p>
+  <p id="alert" class="alert" role="status" hidden></p>
+
+  <div class="desk">
+    <section class="charts" aria-label="Graphiques">
+      <div class="ch"><div class="chead"><div class="seg" role="group" aria-label="Durée des bougies" id="tf"></div><span id="inf0" class="inf"></span></div><canvas id="c0" tabindex="0" aria-label="Graphique principal en bougies"></canvas></div>
+      <div class="ch two"><div class="chead"><b>1 min</b><span id="inf1" class="inf"></span></div><canvas id="c1" tabindex="0" aria-label="Graphique 1 minute"></canvas></div>
+    </section>
+
+    <aside>
+      <section id="pos" class="card" hidden></section>
+      <section class="card" id="ticket">
+        <h2>Préparer un trade</h2>
+        <div class="seg wide" role="group" aria-label="Sens"><button id="buy">Acheter</button><button id="sell">Vendre</button></div>
+        <div class="seg wide" role="group" aria-label="Type d’ordre"><button id="mkt">Au marché</button><button id="lim">Limite</button></div>
+        <div class="f"><label id="l-limit" hidden>Entrée<input id="i-limit" inputmode="decimal" autocomplete="off"></label><label>Stop<input id="i-stop" inputmode="decimal" autocomplete="off"></label><label>Objectif<input id="i-target" inputmode="decimal" autocomplete="off"></label></div>
+        <p class="hint" id="tap">Touche un champ, puis le graphique, pour placer le niveau.</p>
+        <dl id="calc"></dl>
+        <p id="why" class="why" role="status"></p>
+        <button id="send" class="main big">Envoyer l’ordre fictif</button>
+      </section>
+      <section class="card" id="check"><h2>Checklist</h2><div id="steps"></div></section>
+      <section class="card" id="acc"></section>
+    </aside>
+  </div>
+</main>
+
+<main id="journal" hidden>
+  <h1>Journal</h1>
+  <p id="sync" class="hint"></p>
+  <div id="jstats"></div>
+  <canvas id="eq" aria-label="Somme des résultats en R"></canvas>
+  <div id="cuts"></div>
+  <div class="row"><h2>Tes trades</h2><button id="copy">Copier en CSV</button></div>
+  <div id="list"></div>
+</main>
+
+<main id="signal" hidden>
+  <h1>Signal lent, sur plusieurs jours</h1>
+  <p class="lead">Ce n’est pas du scalping. Une règle publiée par Larry Connors : acheter une forte baisse très courte dans une tendance haussière, puis vendre au rebond.</p>
+  <div class="seg" role="group" aria-label="Marché du signal" id="smk"></div>
+  <div id="sig"></div>
+  <canvas id="sc" aria-label="Cours journalier et achats du signal"></canvas>
+  <div id="slist"></div>
+</main>
+
+<main id="aide" hidden>
+  <h1>Aide et réglages</h1>
+  <section><h2>Réglages</h2>
+    <div class="f set"><label>Compte de départ ($)<input id="g-start" type="number" min="500" step="500"></label><label>Risque par trade (%)<input id="g-risk" type="number" min="0.1" max="2" step="0.1"></label><label>Perte max. par séance (R)<input id="g-maxR" type="number" min="1" max="5" step="0.5"></label><label>Trades max. par séance<input id="g-maxN" type="number" min="1" max="10" step="1"></label></div>
+    <label class="ck"><input type="checkbox" id="g-hide"> Cacher la date, pour ne pas reconnaître la séance</label>
+    <label class="ck"><input type="checkbox" id="g-pause"> Mettre en pause quand la checklist est complète</label>
+    <label class="ck"><input type="checkbox" id="g-beep"> Jouer un son à ce moment-là</label>
+    <p class="hint" id="gmsg" role="status"></p>
+  </section>
+  <section><h2>Rejouer une date précise</h2><div class="f"><label>Date<input type="date" id="g-date"></label><button id="g-go">Ouvrir cette séance</button></div></section>
+  <section><h2>Comment t’entraîner</h2>
+    <ol><li>Lance la lecture à partir de 9 h. Repère les niveaux : veille, Asie, Londres, 1 h, 4 h.</li><li>Quand un niveau est balayé, la checklist avance seule. Elle s’arrête si le scénario est cassé.</li><li>Place ton stop et ton objectif. Le calculateur donne la taille et le taux de réussite qu’il te faut.</li><li>Après chaque trade, dis si tu as suivi ton plan.</li><li>Vise 200 trades avec les mêmes règles avant de conclure.</li></ol></section>
+  <section><h2>Ce que la checklist vaut vraiment</h2><p>Je l’ai appliquée automatiquement à toutes les séances de 2018 à novembre 2026, avec un objectif égal au stop.</p><div id="truth" class="scroll"></div>
+    <p>Le hasard, avec les mêmes horaires et les mêmes stops, fait pratiquement pareil. La checklist t’aide donc à être régulier, mais elle ne prédit pas le marché. Si tu fais mieux, ce sera grâce à ton tri, et ton journal le montrera.</p></section>
+  <section><h2>Comment les étapes sont reconnues</h2>
+    <ul><li><b>Balayage</b> : le prix dépasse le niveau, puis une bougie 5 min clôture du bon côté en moins de 4 bougies.</li><li><b>Manipulation</b> : si le niveau est pris avant 9 h 30, un petit creux ou sommet 5 min doit être balayé après l’ouverture.</li><li><b>Confirmation 5 min</b> : BOS, iFVG ou 79 % du mouvement, en moins de 2 heures.</li><li><b>Continuation</b> : retour à 50 % ou dans un FVG 5 min, en moins de 90 minutes.</li><li><b>Confirmation 1 min</b> : BOS, iFVG ou 79 %, en moins de 45 minutes.</li><li><b>Entrée</b> : après 9 h 45. Stop au-delà du 2e creux ou sommet 1 min.</li></ul>
+    <p>C’est ma traduction de tes règles en code. Un trader peut lire le graphique autrement.</p></section>
+  <section><h2>Les limites</h2>
+    <ul><li>Les cotations viennent d’un courtier (HistData) et diffèrent légèrement des contrats officiels.</li><li>Coûts estimés par contrat, tout compris : 0,5 point sur le S&amp;P 500, 1,2 sur le Nasdaq, 0,35 $ sur l’or.</li><li>Les bougies apparaissent une fois la minute terminée. L’ordre au marché passe à l’ouverture de la suivante.</li><li>Les alertes d’annonces couvrent les décisions de la Fed et les horaires habituels, pas tout le calendrier.</li><li>Rien n’est en temps réel dans cette version. Ce n’est pas un conseil d’investissement.</li></ul></section>
+</main>
+
+<dialog id="dlg"><h2 id="d-t"></h2><p id="d-p"></p><div class="f"><label>Ta leçon, en une phrase<input id="d-note" maxlength="200" autocomplete="off"></label></div><p>As-tu suivi ton plan ?</p><div class="row"><button id="d-yes" class="main">Oui</button><button id="d-no">Non</button></div></dialog>
+
+<script src="engine.js"></script>
+<script src="sim.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
