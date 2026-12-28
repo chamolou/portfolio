@@ -15,6 +15,7 @@ for (const k of ['es', 'nq', 'gc']) {
     for (const t of [545, 931, 940, 947, 968, 1003, 1055, 1111, 1190, 1290]) { // toute minute, y compris en cours de bougie 5 min
       const a = view(MS.analyse(past, cut(S[i], t), tick), t), b = view(full, t); if (t % 5) { a.gap[1] = b.gap[1] = 0; a.bos[1] = b.bos[1] = 0; }
       if (t % 5 === 0) assert.deepStrictEqual(a, b, `${k} ${S[i].date} ${t}`); else assert.deepStrictEqual(a.lev, b.lev, `${k} ${S[i].date} ${t}`);
+      if (k === 'nq' && i > 14) { const p14 = S.slice(i - 14, i), e = N => N ? [N.up.slice(0, Math.max(0, t - 930)), N.trades.filter(x => x.t < t).map(x => [x.dir, x.t, x.entry, x.out < t ? x.out : 0])] : 0; if (t > 930) assert.deepStrictEqual(e(MS.noise(p14, cut(S[i], t))), e(MS.noise(p14, S[i])), `zone ${S[i].date} ${t}`); }
       n++; live += b.set.filter(x => x[2] === 6).length;
     }
   }

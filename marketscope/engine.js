@@ -200,6 +200,24 @@
     return { n, done, dead: u.dead <= t };
   }
 
+  // « Forte journée » (Zarattini, Aziz et Barbon, 2024) : zone habituelle = écart moyen à l'ouverture, minute par minute,
+  // sur 14 séances. Toutes les 30 minutes, on suit le prix s'il en est sorti. Sortie : retour dans la zone ou sous le prix moyen, sinon 16 h.
+  function noise(past, day, n = 14) {
+    const P = past.slice(-n), O = day.o[930], base = P.at(-1)?.c[1319]; if (P.length < n || O === undefined) return null;
+    if (P[0].date && day.date && (new Date(day.date) - new Date(P[0].date)) / 864e5 > 35) return null;
+    const a = Math.max(O, base), z = Math.min(O, base), up = [], lo = [], avg = [], trades = []; let sum = 0, pos = null;
+    for (let k = 0; k < 390; k++) {
+      let g = 0; for (const d of P) g += Math.abs(d.c[930 + k] / d.o[930] - 1); g /= n; up.push(a * (1 + g)); lo.push(z * (1 - g));
+      const i = 930 + k; if (i >= day.o.length) continue; sum += (day.h[i] + day.l[i] + day.c[i]) / 3; avg.push(sum / (k + 1));
+      if (k % 30 !== 29 || k > 360 || i + 1 >= day.o.length) continue;
+      const p = day.c[i], t = i + 1, x = day.o[t];
+      if (pos && (pos.dir > 0 ? p < Math.max(up[k], avg[k]) : p > Math.min(lo[k], avg[k]))) { Object.assign(pos, { out: t, exit: x }); pos = null; }
+      if (!pos && (p > up[k] || p < lo[k])) trades.push(pos = { dir: p > up[k] ? 1 : -1, t, entry: x, out: Infinity, exit: null });
+    }
+    if (pos && day.o.length >= 1320) Object.assign(pos, { out: 1320, exit: day.c[1319] });
+    return { up, lo, avg, trades };
+  }
+
   // Issue d'un trade : entrée à l'ouverture de la minute t, stop compté avant l'objectif dans une même bougie.
   function outcome(day, t, dir, stop, target, last = 1320) {
     const entry = day.o[t];
@@ -216,5 +234,5 @@
     return { dist, gain, one, qty: dist > 0 ? Math.floor(budget / one + 1e-9) : 0, share: m.cost / dist, need: (dist + m.cost) / (dist + gain), rr: (gain - m.cost) / (dist + m.cost) };
   }
 
-  root.MS = { DAY, MARKETS, unpack, bars, swings, breaks, gaps, levels, setups, analyse, progress, outcome, size };
+  root.MS = { DAY, MARKETS, unpack, bars, swings, breaks, gaps, levels, setups, analyse, progress, noise, outcome, size };
 })(typeof window === 'undefined' ? globalThis : window);

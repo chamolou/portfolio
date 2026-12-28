@@ -12,7 +12,7 @@
 <header>
   <strong>MarketScope</strong>
   <nav aria-label="Pages">
-    <a href="#trader">Trader</a><a href="#journal">Journal</a><a href="#signal">Signal lent</a><a href="#aide">Aide</a>
+    <a href="#trader">Trader</a><a href="#journal">Journal</a><a href="#quiz">Quiz</a><a href="#signal">Signaux</a><a href="#aide">Aide</a>
   </nav>
 </header>
 
@@ -47,8 +47,11 @@
         <dl id="calc"></dl>
         <p id="why" class="why" role="status"></p>
         <button id="send" class="main big">Envoyer l’ordre fictif</button>
+        <button id="ask" class="big" hidden>Avis de Claude</button>
+        <div id="avis" class="avis" role="status" hidden></div>
       </section>
       <section class="card" id="check"><h2>Checklist</h2><div id="steps"></div></section>
+      <section class="card" id="mom" hidden></section>
       <section class="card" id="acc"></section>
     </aside>
   </div>
@@ -59,14 +62,32 @@
   <p id="sync" class="hint"></p>
   <div id="jstats"></div>
   <canvas id="eq" aria-label="Somme des résultats en R"></canvas>
+  <p id="j-out" class="hint"></p>
+  <p id="leak"></p>
   <div id="cuts"></div>
+  <section id="coach" class="block" hidden></section>
+  <section id="ops" class="block" hidden></section>
   <div class="row"><h2>Tes trades</h2><button id="copy">Copier en CSV</button></div>
   <div id="list"></div>
 </main>
 
+<main id="quiz" hidden>
+  <h1>Quiz : lire le graphique</h1>
+  <p class="lead" id="q-t"></p>
+  <div class="chead qh"><span id="q-m" class="inf"></span><span id="inf3" class="inf"></span></div>
+  <canvas id="c3" tabindex="0" aria-label="Graphique de la question"></canvas>
+  <div id="q-a" class="two-b" role="group" aria-label="Réponses"></div>
+  <div id="q-r" hidden><p id="q-x" role="status"></p><button id="q-n" class="main">Question suivante</button></div>
+  <section id="q-s" class="block"></section>
+</main>
+
 <main id="signal" hidden>
-  <h1>Signal lent, sur plusieurs jours</h1>
-  <p class="lead">Ce n’est pas du scalping. Une règle publiée par Larry Connors : acheter une forte baisse très courte dans une tendance haussière, puis vendre au rebond.</p>
+  <h1>Signaux en option</h1>
+  <h2 class="h">Forte journée, sur le Nasdaq</h2>
+  <p>Certains jours, le Nasdaq part dans une direction et ne revient pas. La règle trace la zone où le prix reste d’habitude à cette heure-là. S’il en sort, elle le suit. Contrôle toutes les 30 minutes, de 10 h à 15 h 30, sortie au plus tard à 16 h. La zone s’affiche en pointillés sur ton graphique et la fiche « Forte journée » dit ce que fait la règle.</p>
+  <div id="momx"></div>
+  <h2 class="h">Signal lent, sur plusieurs jours</h2>
+  <p>Ce n’est pas du scalping. Une règle publiée par Larry Connors : acheter une forte baisse très courte dans une tendance haussière, puis vendre au rebond.</p>
   <div class="seg" role="group" aria-label="Marché du signal" id="smk"></div>
   <div id="sig"></div>
   <canvas id="sc" aria-label="Cours journalier et achats du signal"></canvas>
@@ -80,24 +101,30 @@
     <label class="ck"><input type="checkbox" id="g-hide"> Cacher la date, pour ne pas reconnaître la séance</label>
     <label class="ck"><input type="checkbox" id="g-pause"> Mettre en pause quand la checklist est complète</label>
     <label class="ck"><input type="checkbox" id="g-beep"> Jouer un son à ce moment-là</label>
+    <label class="ck"><input type="checkbox" id="g-mom"> Afficher « Forte journée » sur le Nasdaq</label>
     <p class="hint" id="gmsg" role="status"></p>
   </section>
-  <section><h2>Rejouer une date précise</h2><div class="f"><label>Date<input type="date" id="g-date"></label><button id="g-go">Ouvrir cette séance</button></div></section>
   <section><h2>Comment t’entraîner</h2>
-    <ol><li>Lance la lecture à partir de 9 h. Repère les niveaux : veille, Asie, Londres, 1 h, 4 h.</li><li>Quand un niveau est balayé, la checklist avance seule. Elle s’arrête si le scénario est cassé.</li><li>Place ton stop et ton objectif. Le calculateur donne la taille et le taux de réussite qu’il te faut.</li><li>Après chaque trade, dis si tu as suivi ton plan.</li><li>Vise 200 trades avec les mêmes règles avant de conclure.</li></ol></section>
+    <ol><li>Lance la lecture à partir de 9 h. Repère les niveaux : veille, Asie, Londres, 1 h, 4 h.</li><li>Quand un niveau est balayé, la checklist avance seule. Elle s’arrête si le scénario est cassé.</li><li>Place ton stop et ton objectif. Le calculateur donne la taille et le taux de réussite qu’il te faut.</li><li>Après chaque trade, dis si tu as suivi ton plan.</li><li>Dans le Journal, touche « Revoir » pour voir jusqu’où le prix est allé après ton entrée.</li><li>Vise 200 trades avec les mêmes règles avant de conclure.</li></ol></section>
+  <section><h2>Ce que Claude fait ici</h2><p>« Avis de Claude » donne un second regard sur un trade avant que tu l’envoies. Claude reçoit les bougies, les niveaux et ton plan, sans la date ni les vrais prix, pour qu’il ne puisse pas se souvenir de la suite. Chaque avis est noté, puis comparé au vrai résultat dans le Journal. Tant que ce tableau ne montre pas une nette différence entre « pour » et « contre », ne t’y fie pas.</p><p>Le coach lit tes trades et tes notes. Ces deux boutons utilisent ton quota Claude.</p></section>
   <section><h2>Ce que la checklist vaut vraiment</h2><p>Je l’ai appliquée automatiquement à toutes les séances de 2018 à novembre 2026, avec un objectif égal au stop.</p><div id="truth" class="scroll"></div>
     <p>Le hasard, avec les mêmes horaires et les mêmes stops, fait pratiquement pareil. La checklist t’aide donc à être régulier, mais elle ne prédit pas le marché. Si tu fais mieux, ce sera grâce à ton tri, et ton journal le montrera.</p></section>
   <section><h2>Comment les étapes sont reconnues</h2>
     <ul><li><b>Balayage</b> : le prix dépasse le niveau, puis une bougie 5 min clôture du bon côté en moins de 4 bougies.</li><li><b>Manipulation</b> : si le niveau est pris avant 9 h 30, un petit creux ou sommet 5 min doit être balayé après l’ouverture.</li><li><b>Confirmation 5 min</b> : BOS, iFVG ou 79 % du mouvement, en moins de 2 heures.</li><li><b>Continuation</b> : retour à 50 % ou dans un FVG 5 min, en moins de 90 minutes.</li><li><b>Confirmation 1 min</b> : BOS, iFVG ou 79 %, en moins de 45 minutes.</li><li><b>Entrée</b> : après 9 h 45. Stop au-delà du 2e creux ou sommet 1 min.</li></ul>
     <p>C’est ma traduction de tes règles en code. Un trader peut lire le graphique autrement.</p></section>
   <section><h2>Les limites</h2>
-    <ul><li>Les cotations viennent d’un courtier (HistData) et diffèrent légèrement des contrats officiels.</li><li>Coûts estimés par contrat, tout compris : 0,5 point sur le S&amp;P 500, 1,2 sur le Nasdaq, 0,35 $ sur l’or.</li><li>Les bougies apparaissent une fois la minute terminée. L’ordre au marché passe à l’ouverture de la suivante.</li><li>Les alertes d’annonces couvrent les décisions de la Fed et les horaires habituels, pas tout le calendrier.</li><li>Rien n’est en temps réel dans cette version. Ce n’est pas un conseil d’investissement.</li></ul></section>
+    <ul><li>Les cotations viennent d’un courtier (HistData) et diffèrent légèrement des contrats officiels.</li><li>Coûts estimés par contrat, tout compris : 0,5 point sur le S&amp;P 500, 1,2 sur le Nasdaq, 0,35 $ sur l’or.</li><li>Les bougies apparaissent une fois la minute terminée. L’ordre au marché passe à l’ouverture de la suivante.</li><li>Les séances à partir de décembre 2026 viennent de Yahoo Finance et s’ajoutent chaque soir de semaine. Il manque la deuxième moitié de novembre 2026.</li><li>Annonces couvertes : Fed, inflation, emploi. Avant 2025, quelques dates d’inflation restent à confirmer. En 2027, trois ou quatre dates manquent encore pour chacune.</li><li>La fermeture de la moitié passe à l’ouverture de la minute suivante. Le stop suiveur bouge une fois la minute terminée.</li><li>Rien n’est en temps réel dans cette version. Ce n’est pas un conseil d’investissement.</li></ul></section>
 </main>
 
+<dialog id="pick"><h2>Autre séance</h2><p id="pk-n"></p><div class="stack"><button id="pk-r" class="main">Au hasard, jamais vue</button><button id="pk-l"></button></div><div class="f"><label>Une date précise<input type="date" id="g-date"></label><button id="g-go">Ouvrir</button></div><p id="pk-m" class="hint" role="status"></p><button id="pk-x" class="big">Annuler</button></dialog>
+<dialog id="rev" class="wide-d"><h2 id="rv-t"></h2><p id="rv-b" role="status"></p><span id="inf2" class="inf"></span><canvas id="c2" tabindex="0" aria-label="Graphique du trade, E pour l’entrée, S pour la sortie"></canvas><p id="rv-n"></p><button id="rv-x" class="main big">Fermer</button></dialog>
 <dialog id="dlg"><h2 id="d-t"></h2><p id="d-p"></p><div class="f"><label>Ta leçon, en une phrase<input id="d-note" maxlength="200" autocomplete="off"></label></div><p>As-tu suivi ton plan ?</p><div class="row"><button id="d-yes" class="main">Oui</button><button id="d-no">Non</button></div></dialog>
 
 <script src="engine.js"></script>
 <script src="sim.js"></script>
+<script src="news.js"></script>
+<script src="quiz.js"></script>
+<script src="ai.js"></script>
 <script src="chart.js"></script>
 <script src="app.js"></script>
 </body>
