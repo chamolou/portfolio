@@ -151,7 +151,8 @@ html {
   body.is-compact-home .us4,
   body.is-compact-home .us5,
   body.is-compact-home .us6,
-  body.is-compact-home .us7 {
+  body.is-compact-home .us7,
+  body.is-compact-home .us8 {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
     width: 100%;
@@ -179,7 +180,8 @@ html {
   body.is-compact-home .s2im3,
   body.is-compact-home .s3im1,
   body.is-compact-home .s3im2,
-  body.is-compact-home .s3im3 {
+  body.is-compact-home .s3im3,
+  body.is-compact-home .s3im4 {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -192,7 +194,8 @@ html {
   body.is-compact-home .us4p4,
   body.is-compact-home .us5p5,
   body.is-compact-home .us6p6,
-  body.is-compact-home .us7p7 {
+  body.is-compact-home .us7p7,
+  body.is-compact-home .us8p8 {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -219,7 +222,8 @@ html {
   body.is-compact-home .us4::after,
   body.is-compact-home .us5::after,
   body.is-compact-home .us6::after,
-  body.is-compact-home .us7::after {
+  body.is-compact-home .us7::after,
+  body.is-compact-home .us8::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -311,7 +315,8 @@ html {
   .us4,
   .us5,
   .us6,
-  .us7 {
+  .us7,
+  .us8 {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
     min-height: 52vw;
@@ -335,7 +340,8 @@ html {
   .us4p4,
   .us5p5,
   .us6p6,
-  .us7p7 {
+  .us7p7,
+  .us8p8 {
     font-size: clamp(1.1rem, 5.5vw, 1.75rem);
     padding: 8px 12px;
   }
@@ -497,7 +503,8 @@ html {
   body.is-compact-home .us4p4,
   body.is-compact-home .us5p5,
   body.is-compact-home .us6p6,
-  body.is-compact-home .us7p7 {
+  body.is-compact-home .us7p7,
+  body.is-compact-home .us8p8 {
     font-size: clamp(1.6rem, 9vw, 2.25rem);
     padding: 12px 14px;
   }

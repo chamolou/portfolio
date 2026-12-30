@@ -4,12 +4,12 @@ Portfolio de design et de création web de Yaw Okyere Darko. Site statique en HT
 
 ## Ce que fait le site
 
-- **Accueil** — titre « PORTFOLIO », carrousel infini des sept projets (glisser, molette ou clic pour ouvrir un projet) et un bouton **EXPLORE** qui bascule vers une grille de visuels. Au survol d'une carte de la grille, elle grossit légèrement.
+- **Accueil** — titre « PORTFOLIO », carrousel infini des huit projets (glisser, molette ou clic pour ouvrir un projet) et un bouton **EXPLORE** qui bascule vers une grille de visuels. Au survol d'une carte de la grille, elle grossit légèrement.
 - **Intro** — un écran d'intro s'affiche au premier chargement d'une session, puis la page se révèle en cascade. Les cartes du carrousel montent depuis le bas.
 - **Pages projet** — chaque projet a sa page avec animations au scroll (GSAP + ScrollTrigger) et une galerie d'images en lightbox.
 - **Transitions** — fondu entre les pages.
 - **Défilement fluide** — la molette est lissée sur toutes les pages (Lenis) et reste synchronisée avec les animations au scroll. Le scroll tactile reste natif, et l'option « réduire les animations » du système désactive le lissage.
-- **Responsive** — jusqu'à 1024 px de large, l'accueil affiche directement la grille (pas de carrousel ni d'EXPLORE) et le défilement épinglé des pages projet est désactivé. Sur mobile, le bouton « visit site » ouvre les maquettes Guggenheim (voir plus bas) et Willems Namêche, adaptées au mobile ; les autres maquettes affichent un message invitant à les ouvrir sur ordinateur.
+- **Responsive** — jusqu'à 1024 px de large, l'accueil affiche directement la grille (pas de carrousel ni d'EXPLORE) et le défilement épinglé des pages projet est désactivé. Sur mobile, le bouton « visit site » ouvre les maquettes Guggenheim (voir plus bas), Willems Namêche et Contretype, adaptées au mobile ; les autres maquettes affichent un message invitant à les ouvrir sur ordinateur.
 
 ## Projets présentés
 
@@ -22,6 +22,7 @@ Portfolio de design et de création web de Yaw Okyere Darko. Site statique en HT
 | BISH.OP | [Bish.op/](Bish.op/bish_op.html) | Réalisateur et photographe : galerie et maquette de site. |
 | Messi 15.1 × adidas | [messi/](messi/messi.html) | Analyse du jeu de Messi et de son influence sur la chaussure adidas Messi 15.1. |
 | Willems Namêche | [willems-nameche/](willems-nameche/willems_nameche.html) | Proposition de refonte pour une menuiserie de Seraing : logo, identité visuelle et site de dix pages. |
+| Contretype | [contretype/](contretype/contretype.html) | Refonte conceptuelle non officielle du site d'un centre d'art photo à Bruxelles, pensée comme une chambre noire : site de 44 pages. |
 
 Le bouton « visite site » de chaque page ouvre soit une maquette hébergée dans le dépôt (sous-dossiers de chaque projet, certaines en three.js / WebGL avec GSAP ScrollSmoother), soit le site réel (AgroVida, Ian Campo).
 
@@ -68,7 +69,7 @@ L'intro ne s'affiche qu'une fois par session de navigateur : pour la revoir, ouv
 ├── project/                          Galerie de visuels (lightbox)
 ├── guggenhiem/  agro-vida/  ian-campo/
 │   control/  Bish.op/  messi/
-│   willems-nameche/                 Une page par projet + maquettes associées
+│   willems-nameche/  contretype/    Une page par projet + maquettes associées
 │                                     (maquette Guggenheim : guggenhiem/yaw-okyere-darko-6g-sips6/)
 ├── shared/                           CSS/JS communs : transitions de page, intro,
 │                                     responsive, lightbox, défilement fluide (Lenis),
@@ -79,4 +80,4 @@ L'intro ne s'affiche qu'une fois par session de navigateur : pour la revoir, ouv
 
 ## Crédits
 
-Les marques, jeux et artistes cités (adidas, Remedy Entertainment, Ian Campo, BISH.OP, Frank Lloyd Wright, etc.) appartiennent à leurs propriétaires respectifs ; les projets présentés sont des travaux scolaires ou personnels.
+Les marques, jeux et artistes cités (adidas, Remedy Entertainment, Ian Campo, BISH.OP, Frank Lloyd Wright, Contretype, etc.) appartiennent à leurs propriétaires respectifs ; les projets présentés sont des travaux scolaires ou personnels.

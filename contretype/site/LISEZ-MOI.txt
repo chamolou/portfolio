@@ -1,0 +1,14 @@
+Contretype, refonte conceptuelle non officielle
+Par Yaw Okyere Darko
+
+Mettre en ligne : déposer tout le contenu de ce dossier sur un hébergement (Netlify, Vercel, OVH...). Rien à installer.
+Voir en local : ouvrir index.html. Les transitions entre pages demandent un hébergement ou un serveur local.
+
+css/style.css   couleurs, unité générale (--u, tout en haut), typographie, mise en page
+js/site.js      chambre noire, loupe, navigation, archives
+img/            photos ; droits réservés aux artistes et à Contretype
+
+Les pages demandent aux moteurs de recherche de ne pas les indexer (balise robots).
+Ne pas publier avant l'accord de Contretype pour les images et le logo.
+Police : Darker Grotesque, licence SIL OFL (css/OFL-darker-grotesque.txt).
+Contenu vérifié sur contretype.org le 30 décembre 2026.

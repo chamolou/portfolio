@@ -320,7 +320,8 @@ const projectRoutes = {
     pj4: 'control/control.html',
     pj5: 'Bish.op/bish_op.html',
     pj6: 'messi/messi.html',
-    pj7: 'willems-nameche/willems_nameche.html'
+    pj7: 'willems-nameche/willems_nameche.html',
+    pj8: 'contretype/contretype.html'
 };
 
 const carouselState = {
@@ -691,7 +692,8 @@ document.addEventListener('DOMContentLoaded', function() {
         ['.us4', 'control/control.html'],
         ['.us5', 'Bish.op/bish_op.html'],
         ['.us6', 'messi/messi.html'],
-        ['.us7', 'willems-nameche/willems_nameche.html']
+        ['.us7', 'willems-nameche/willems_nameche.html'],
+        ['.us8', 'contretype/contretype.html']
     ];
 
     exploreLinks.forEach(([selector, href]) => {
