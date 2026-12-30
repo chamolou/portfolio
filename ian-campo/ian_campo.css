@@ -192,3 +192,9 @@ font-family: "inter";
 .right img {
   border: 0.5px solid black;
 }
+
+/* deux visuels de proportions différentes, même hauteur (largeurs = largeur / hauteur) */
+@media (min-width: 1025px) {
+  .pair--match .i2:first-child { flex: 0.893 1 0; }
+  .pair--match .i2:last-child { flex: 1.317 1 0; }
+}

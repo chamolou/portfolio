@@ -192,3 +192,19 @@ font-family: "inter";
 .right img {
   border: 0.5px solid black;
 }
+
+/* vidéos */
+.i88{
+  aspect-ratio: 16 / 9;
+}
+
+.right video {
+  border: 0.5px solid black;
+  box-sizing: border-box;
+}
+
+/* Le scroll piné applique un transform sur .r2 à chaque tick ; un ancêtre transformé
+   casse le plein écran natif des <video> (voir setupVideoFullscreenFix). */
+.is-video-fullscreen .r2{
+  transform: none !important;
+}
