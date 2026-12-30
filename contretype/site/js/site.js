@@ -22,7 +22,7 @@
   function lampes() {
     const n = estNuit();
     $$('.lampe').forEach(b => { b.innerHTML = `<span>${n ? 'Rallumer' : 'Éteindre'}<i> la lumière</i></span>`; b.setAttribute('aria-label', n ? 'Rallumer la lumière' : 'Éteindre la lumière'); });
-    $('meta[name=theme-color]').content = n ? '#ec2b1b' : '#f1f3f2';
+    $('meta[name=theme-color]').content = n ? '#ec2b1b' : '#ffffff';
   }
   let enBascule = false;
   function basculer(bouton) {

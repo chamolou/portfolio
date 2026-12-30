@@ -3,7 +3,7 @@
 @font-face{font-family:"Darker Grotesque";src:url(darker-grotesque-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
 
 :root{
-  --fond:#f1f3f2; --encre:#000; --clair:#fff; --teinte:transparent; --lampe:#ec2b1b;
+  --fond:#fff; --encre:#000; --clair:#fff; --teinte:transparent; --lampe:#ec2b1b;
   --g1:#fff; --g2:#e3e6e5; --g3:#cbcfcd; --g4:#b0b5b3; --g5:#949a98; --g6:#5e6462; --g7:#444947; --g8:#2b2f2e; --g9:#141615; --g10:#000;
   --u:min(calc(100vw/1440),calc(100svh/780),1.278px); /* unité de la maquette : suit la largeur ET la hauteur de l'écran */
   --haut:72px;                                /* hauteur de l'en-tête */
@@ -286,7 +286,7 @@ figcaption,.cr{font-size:clamp(17px,calc(var(--u)*20),24px);margin-top:10px}
 /* Curseur : un rond qui inverse ce qu'il survole. La couleur est calculée pour donner le rouge de la lampe sur le fond clair ;
    en chambre noire il annule le rouge : le fond devient blanc, le texte reste noir, les photos retrouvent leurs couleurs.
    --e : taille, en part de 340px. --photo est donné par le script selon la taille de l'image. */
-.curseur{position:fixed;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;z-index:100;background:#05c8d7;mix-blend-mode:difference;pointer-events:none;--e:0;scale:var(--e);transition:scale .35s var(--doux);view-transition-name:curseur}
+.curseur{position:fixed;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;z-index:100;background:#13d4e4;mix-blend-mode:difference;pointer-events:none;--e:0;scale:var(--e);transition:scale .35s var(--doux);view-transition-name:curseur}
 .nuit .curseur{background:#14d5e5;mix-blend-mode:color-dodge}
 .curseur.on{--e:.085}
 .nuit .curseur.on{--e:.15}   /* plus large que les traits du grand titre, pour rester visible sur le noir */
